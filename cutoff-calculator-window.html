@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор заготовительного участка</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{--host-bg:#f4f6f6;--host-surface:#fff;--host-surface2:#eef3f2;--host-ink:#26383a;--host-muted:#526367;--host-line:#cbd7d6;--host-accent:#176d70;--host-accent-ink:#fff}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--host-bg);color:var(--host-ink)}
+    body{display:grid;grid-template-rows:50px minmax(0,1fr) auto}
+    iframe{width:100%;height:100%;border:0;display:block}
+    .substitute-panel{display:flex;align-items:center;gap:12px;padding:8px 12px;border-top:1px solid var(--host-line);background:var(--host-surface);color:var(--host-ink);font:12px system-ui,sans-serif}
+    .substitute-panel[hidden]{display:none}
+    .substitute-material{display:grid;gap:3px;color:var(--host-muted)}
+    .substitute-material strong{color:var(--host-ink)}
+    .substitute-panel label{display:grid;gap:3px;color:var(--host-muted)}
+    .substitute-panel select{min-width:200px;padding:6px;border:1px solid var(--host-line);border-radius:4px;background:var(--host-surface);color:var(--host-ink);font:12px system-ui,sans-serif}
+    .substitute-panel button{border:0;border-radius:5px;background:var(--host-accent);color:var(--host-accent-ink);padding:8px 11px;font:700 12px system-ui,sans-serif;cursor:pointer}
+    .substitute-panel button:disabled{opacity:.55;cursor:not-allowed}
+    .substitute-panel [role=status]{color:var(--host-accent)}
+    .transfer-bar{position:relative;z-index:20;display:flex;align-items:center;justify-content:flex-end;gap:10px;width:100%;height:50px;padding:5px 12px;border-bottom:1px solid var(--host-line);background:var(--host-surface);color:var(--host-ink);box-shadow:0 3px 14px #1c343312;font:12px system-ui,sans-serif}
+    .transfer-bar span{color:var(--host-muted)}
+    .transfer-bar button{border:0;border-radius:5px;background:var(--host-accent);color:var(--host-accent-ink);padding:9px 13px;font:700 12px system-ui,sans-serif;cursor:pointer}
+    .transfer-bar button:hover{filter:brightness(.92)}
+    .transfer-bar button:disabled{opacity:.55;cursor:not-allowed}
+    .transfer-bar button.cancel{background:#707780;color:#fff}
+    .transfer-bar button.cancel{background:var(--host-surface2);color:var(--host-ink);border:1px solid var(--host-line)}
+    .transfer-bar button.cancel:hover{filter:brightness(.95)}
+    @media(max-width:700px){.substitute-panel{align-items:stretch;flex-wrap:wrap;gap:8px;padding:8px}.substitute-panel label{flex:1 1 100%}.substitute-panel select{width:100%}.transfer-bar{justify-content:space-between;padding:5px 8px}}
+  </style>
+</head>
+<body>
+  <div class="transfer-bar">
+    <span id="transfer-status" role="status">Расчёт будет перенесён в выбранную операцию.</span>
+    <button type="button" id="cancel-calculation" class="cancel">Отмена без переноса</button>
+    <button type="button" id="transfer-calculation">Перенести в операцию</button>
+  </div>
+  <iframe id="calculator-app" srcdoc="" title="Калькулятор заготовительного участка"></iframe>
+  <section id="substitute-panel" class="substitute-panel" hidden aria-label="Подтверждение материала-замены">
+    <div class="substitute-material"><span>Материал детали</span><strong id="detail-material"></strong></div>
+    <label for="substitute-material">Материал для расчёта
+      <select id="substitute-material" data-testid="substitute-material">
+        <option value="">Выберите материал калькулятора</option>
+      </select>
+    </label>
+    <button type="button" id="confirm-substitute" disabled>Подтвердить замену</button>
+    <span id="substitute-confirmation" role="status"></span>
+  </section>
+  <script src="./assets/cutoff-calculator-source.js"></script>
+<script>document.getElementById("calculator-app").srcdoc = globalThis.MTPCutoffCalculatorHtml;</script>
+<script src="./cutoff-calculator-window.js"></script>
+</body>
+</html>
